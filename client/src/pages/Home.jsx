@@ -8,6 +8,20 @@ export default function Home() {
         <div className="neural-grid" aria-hidden="true"></div>
         <div className="pulse-wave pulse-wave--1" aria-hidden="true"></div>
         <div className="pulse-wave pulse-wave--2" aria-hidden="true"></div>
+    <div className="home">
+      {/* Barre de navigation */}
+      <nav className="navbar">
+        <div className="navbar__logo">NEURALINKED</div>
+        <div className="navbar__links">
+          <Link to="/connexion" className="nav__link">Se connecter</Link>
+          <Link to="/inscription" className="nav__link">Créer un compte</Link>
+        </div>
+      </nav>
+
+      {/* Calques de fond */}
+      <div className="bg" aria-hidden="true"></div>
+      <div className="bg bg--overlay" aria-hidden="true"></div>
+      <div className="bg bg--noise" aria-hidden="true"></div>
 
         {/* Hero */}
         <main className="home__hero">
