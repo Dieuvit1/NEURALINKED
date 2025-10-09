@@ -17,29 +17,42 @@ import "./App.css";
 
 function NavBar() {
   const { user, logout } = useAuth();
-  return (
-    <nav>
-      <header className="home__top">
-        <nav className="home__nav_brand">
-          <Link to="/" className="home__brand">Neuralinked</Link>
-        </nav>
 
-        <div style={{ display: "flex", gap: 12 }}>
-          {user ? (
+  return (
+    <>
+      <nav className="navbar">
+        <div className="navbar__logo">NEURALINKED</div>
+
+        <div className="navbar__links">
+          <Link to="/" className="nav__link">Accueil</Link>
+
+          {!user ? (
             <>
-              <span>Bonjour, {user.pseudo}</span>
-              <nav className="home__nav">
-                <Link to="/lobby">Lobby</Link>
-                <Link to="/profil">Profil</Link>
-              </nav>
-              <button onClick={logout}>Déconnexion</button>
+              <Link to="/connexion" className="nav__link">Se connecter</Link>
+              <Link to="/inscription" className="nav__link">Créer un compte</Link>
             </>
-          ) : null}
+          ) : (
+            <>
+              <Link to="/lobby" className="nav__link">Lobby</Link>
+              <Link to="/profil" className="nav__link">Profil</Link>
+              <button
+                onClick={logout}
+                className="nav__link"
+                style={{ background: "transparent", border: "none", cursor: "pointer", padding: 0 }}
+              >
+                Se déconnecter
+              </button>
+            </>
+          )}
         </div>
-      </header>
-    </nav>
+      </nav>
+
+      {/* espace pour compenser la navbar en position:fixed */}
+      <div className="nav-spacer" />
+    </>
   );
 }
+
 
 function Protected({ children }) {
   const { user, loading } = useAuth();
